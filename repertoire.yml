@@ -12,3 +12,21 @@
         group: root
         mode: "0750"
 
+    - name: creer le compte applicatif
+      ansible.builtin.user:  
+        name: svc_app
+        group: app
+        system: true
+        shell: /usr/sbin/nologin
+        create_home: false
+        password_loks: true
+
+    - name: verifier l'identité privilégiée
+      ansible.builtin.commande: id -u
+      become: true
+      changed_when: false
+
+    - name: verifier l'identité distante
+      ansible.builtin.commande: id -u
+      changed_when: false
+

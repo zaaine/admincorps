@@ -151,3 +151,6 @@ The offending line appears to be:
 2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | Mettre à jour la liste des paquets ---------------------------------------- 1.14s
 2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | Gathering Facts ----------------------------------------------------------- 1.04s
 2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | Demarrer nginx si arrete -------------------------------------------------- 0.02s
+2026-12-30 15:45:33,107 p=11377 u=control-node n=ansible | [WARNING]: Error in vault password prompt (default): Passwords do not match
+
+2026-12-30 15:45:33,108 p=11377 u=control-node n=ansible | ERROR! Passwords do not match
