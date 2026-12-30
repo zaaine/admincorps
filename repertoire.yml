@@ -13,7 +13,7 @@
         mode: "0750"
 
     - name: creer le compte applicatif
-      ansible.builtin.user:  
+      ansible.builtin.user:
         name: svc_app
         group: app
         system: true
@@ -30,3 +30,12 @@
       ansible.builtin.commande: id -u
       changed_when: false
 
+    - name: Deployer le jeton du serveur
+      ansible.builtin.copy:
+        content: "{{ vault_tokens[inventory_hostname]}}"
+        dest: "{{app_dir}}/token"
+        owner: "{{app_user}}"
+        group: "{{app_group}}"
+        mode: "0400"
+        no-log: true
+        diff: false
