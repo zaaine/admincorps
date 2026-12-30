@@ -4,6 +4,6 @@ utilisateur: "admin"
 paquets:
  - nginx
  - cron
- - rsylog
+ - rsyslog
 port: 80
 environement: "production"

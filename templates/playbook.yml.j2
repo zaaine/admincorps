@@ -1,0 +1,26 @@
+- name: "{{ nom_du_projet }}"
+  hosts: "{{ groupe_cible }}"
+  become: true
+
+  tasks:
+
+    - name: Installer les paquets nécessaires
+      ansible.builtin.apt:
+        name:
+{% for paquet in paquets %}
+          - "{{ paquet }}"
+{% endfor %}
+        state: present
+        update_cache: true
+
+    - name: Démarrer et activer Nginx
+      ansible.builtin.service:
+        name: "{{ service }}"
+        state: started
+        enabled: true
+
+    - name: Afficher les informations du serveur
+      ansible.builtin.debug:
+        msg: "Nginx est installé dans l'environnement {{ environnement }} sur le port {{ port }}"
+
+   
