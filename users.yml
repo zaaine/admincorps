@@ -1,0 +1,12 @@
+---
+- name: Gestion des utilisateurs
+  hosts: webservers
+  become: yes
+
+  tasks:
+  - name: Créer le compte de service interactif
+    user:
+      name: webadmin
+      shell: /bin/bash
+      create_home: yes
+      state: present

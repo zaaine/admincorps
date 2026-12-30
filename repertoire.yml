@@ -1,0 +1,14 @@
+---
+- name: creer  le repertoire de protege
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: creer le repertoire protege
+      ansible.builtin.file:
+        path: /var/www/admincorp
+        state: directory
+        owner: root
+        group: root
+        mode: "0750"
+
