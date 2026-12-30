@@ -1,0 +1,9 @@
+nom_du_projet: "Deploiement services"
+groupe_cible: "webservers"
+utilisateur: "admin"
+paquets:
+ - nginx
+ - cron
+ - rsylog
+port: 80
+environement: "production"
