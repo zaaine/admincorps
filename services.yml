@@ -1,0 +1,18 @@
+---
+- name: Installer Docker
+  hosts: node3
+  become: yes
+
+  tasks:
+    - name: Mettre à jour la liste des paquets
+      apt:
+        update_cache: yes
+
+    - name: Collecter les services
+      ansible.builtin.service_facts:
+
+    - name: Demarrer nginx si arrete
+      ansible.builtin.systemd_service:
+        name: nginx.service
+        state: started
+      when: ansible_facts.services['nginx.service'].state != 'running'

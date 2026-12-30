@@ -1,0 +1,153 @@
+2026-12-30 14:37:06,301 p=10840 u=control-node n=ansible | PLAY [Deploiement services] ******************************************************
+2026-12-30 14:37:06,309 p=10840 u=control-node n=ansible | TASK [Gathering Facts] ***********************************************************
+2026-12-30 14:37:06,309 p=10840 u=control-node n=ansible | Wednesday 30 December 2026  14:37:06 +0000 (0:00:00.008)       0:00:00.008 **** 
+2026-12-30 14:37:07,333 p=10840 u=control-node n=ansible | ok: [node3]
+2026-12-30 14:37:07,352 p=10840 u=control-node n=ansible | ok: [node2]
+2026-12-30 14:37:07,353 p=10840 u=control-node n=ansible | ok: [node1]
+2026-12-30 14:37:07,368 p=10840 u=control-node n=ansible | TASK [Installer les paquets nécessaires] *****************************************
+2026-12-30 14:37:07,368 p=10840 u=control-node n=ansible | Wednesday 30 December 2026  14:37:07 +0000 (0:00:01.058)       0:00:01.067 **** 
+2026-12-30 14:37:08,875 p=10840 u=control-node n=ansible | ok: [node2]
+2026-12-30 14:37:08,945 p=10840 u=control-node n=ansible | ok: [node1]
+2026-12-30 14:37:08,947 p=10840 u=control-node n=ansible | ok: [node3]
+2026-12-30 14:37:08,951 p=10840 u=control-node n=ansible | TASK [Démarrer et activer Nginx] *************************************************
+2026-12-30 14:37:08,951 p=10840 u=control-node n=ansible | Wednesday 30 December 2026  14:37:08 +0000 (0:00:01.583)       0:00:02.650 **** 
+2026-12-30 14:37:09,361 p=10840 u=control-node n=ansible | ok: [node2]
+2026-12-30 14:37:09,362 p=10840 u=control-node n=ansible | ok: [node3]
+2026-12-30 14:37:09,374 p=10840 u=control-node n=ansible | ok: [node1]
+2026-12-30 14:37:09,377 p=10840 u=control-node n=ansible | TASK [Afficher les informations du serveur] **************************************
+2026-12-30 14:37:09,377 p=10840 u=control-node n=ansible | Wednesday 30 December 2026  14:37:09 +0000 (0:00:00.425)       0:00:03.076 **** 
+2026-12-30 14:37:09,393 p=10840 u=control-node n=ansible | ok: [node1] => {
+    "msg": "Nginx est installé dans l'environnement  sur le port 80"
+}
+2026-12-30 14:37:09,393 p=10840 u=control-node n=ansible | ok: [node2] => {
+    "msg": "Nginx est installé dans l'environnement  sur le port 80"
+}
+2026-12-30 14:37:09,396 p=10840 u=control-node n=ansible | ok: [node3] => {
+    "msg": "Nginx est installé dans l'environnement  sur le port 80"
+}
+2026-12-30 14:37:09,420 p=10840 u=control-node n=ansible | PLAY RECAP ***********************************************************************
+2026-12-30 14:37:09,420 p=10840 u=control-node n=ansible | node1                      : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-12-30 14:37:09,420 p=10840 u=control-node n=ansible | node2                      : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-12-30 14:37:09,420 p=10840 u=control-node n=ansible | node3                      : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-12-30 14:37:09,420 p=10840 u=control-node n=ansible | Wednesday 30 December 2026  14:37:09 +0000 (0:00:00.043)       0:00:03.119 **** 
+2026-12-30 14:37:09,420 p=10840 u=control-node n=ansible | =============================================================================== 
+2026-12-30 14:37:09,420 p=10840 u=control-node n=ansible | Installer les paquets nécessaires ----------------------------------------- 1.58s
+2026-12-30 14:37:09,420 p=10840 u=control-node n=ansible | Gathering Facts ----------------------------------------------------------- 1.06s
+2026-12-30 14:37:09,420 p=10840 u=control-node n=ansible | Démarrer et activer Nginx ------------------------------------------------- 0.43s
+2026-12-30 14:37:09,420 p=10840 u=control-node n=ansible | Afficher les informations du serveur -------------------------------------- 0.04s
+2026-12-30 15:13:08,676 p=11161 u=control-node n=ansible | ERROR! We were unable to read either as JSON nor YAML, these are the errors we got from each:
+JSON: Expecting value: line 1 column 1 (char 0)
+
+Syntax Error while loading YAML.
+  found character that cannot start any token
+
+The error appears to be in '/home/control-node/ansible-control/admincorps/templates/playbook.yml.j2': line 10, column 2, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+        name:
+{% for paquet in paquets %}
+ ^ here
+
+2026-12-30 15:17:44,076 p=11178 u=control-node n=ansible | ERROR! We were unable to read either as JSON nor YAML, these are the errors we got from each:
+JSON: Expecting value: line 1 column 1 (char 0)
+
+Syntax Error while loading YAML.
+  found character that cannot start any token
+
+The error appears to be in '/home/control-node/ansible-control/admincorps/templates/playbook.yml.j2': line 10, column 2, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+        name:
+{% for paquet in paquets %}
+ ^ here
+
+2026-12-30 15:18:13,121 p=11182 u=control-node n=ansible | ERROR! We were unable to read either as JSON nor YAML, these are the errors we got from each:
+JSON: Expecting value: line 1 column 1 (char 0)
+
+Syntax Error while loading YAML.
+  found character that cannot start any token
+
+The error appears to be in '/home/control-node/ansible-control/admincorps/templates/playbook.yml.j2': line 11, column 2, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+        name:
+{% for paquet in paquets %}
+ ^ here
+
+2026-12-30 15:19:33,656 p=11188 u=control-node n=ansible | ERROR! We were unable to read either as JSON nor YAML, these are the errors we got from each:
+JSON: Expecting value: line 1 column 1 (char 0)
+
+Syntax Error while loading YAML.
+  found character that cannot start any token
+
+The error appears to be in '/home/control-node/ansible-control/admincorps/templates/playbook.yml.j2': line 11, column 2, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+        name:
+{% for paquet in paquets %}
+ ^ here
+
+2026-12-30 15:21:42,711 p=11199 u=control-node n=ansible | playbook: services.yml
+2026-12-30 15:22:29,755 p=11205 u=control-node n=ansible | PLAY [Installer Docker] **********************************************************
+2026-12-30 15:22:29,759 p=11205 u=control-node n=ansible | TASK [Gathering Facts] ***********************************************************
+2026-12-30 15:22:29,759 p=11205 u=control-node n=ansible | Wednesday 30 December 2026  15:22:29 +0000 (0:00:00.005)       0:00:00.005 **** 
+2026-12-30 15:22:30,745 p=11205 u=control-node n=ansible | ok: [node3]
+2026-12-30 15:22:30,754 p=11205 u=control-node n=ansible | TASK [Mettre à jour la liste des paquets] ****************************************
+2026-12-30 15:22:30,754 p=11205 u=control-node n=ansible | Wednesday 30 December 2026  15:22:30 +0000 (0:00:00.995)       0:00:01.000 **** 
+2026-12-30 15:22:31,940 p=11205 u=control-node n=ansible | changed: [node3]
+2026-12-30 15:22:31,944 p=11205 u=control-node n=ansible | TASK [Installer Docker] **********************************************************
+2026-12-30 15:22:31,944 p=11205 u=control-node n=ansible | Wednesday 30 December 2026  15:22:31 +0000 (0:00:01.189)       0:00:02.189 **** 
+2026-12-30 15:22:32,411 p=11205 u=control-node n=ansible | fatal: [node3]: FAILED! => {"changed": false, "msg": "No package matching 'docker' is available"}
+2026-12-30 15:22:32,413 p=11205 u=control-node n=ansible | PLAY RECAP ***********************************************************************
+2026-12-30 15:22:32,413 p=11205 u=control-node n=ansible | node3                      : ok=2    changed=1    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-12-30 15:22:32,413 p=11205 u=control-node n=ansible | Wednesday 30 December 2026  15:22:32 +0000 (0:00:00.468)       0:00:02.658 **** 
+2026-12-30 15:22:32,413 p=11205 u=control-node n=ansible | =============================================================================== 
+2026-12-30 15:22:32,413 p=11205 u=control-node n=ansible | Mettre à jour la liste des paquets ---------------------------------------- 1.19s
+2026-12-30 15:22:32,413 p=11205 u=control-node n=ansible | Gathering Facts ----------------------------------------------------------- 1.00s
+2026-12-30 15:22:32,413 p=11205 u=control-node n=ansible | Installer Docker ---------------------------------------------------------- 0.47s
+2026-12-30 15:27:05,117 p=11243 u=control-node n=ansible | PLAY [Installer Docker] **********************************************************
+2026-12-30 15:27:05,121 p=11243 u=control-node n=ansible | TASK [Gathering Facts] ***********************************************************
+2026-12-30 15:27:05,121 p=11243 u=control-node n=ansible | Wednesday 30 December 2026  15:27:05 +0000 (0:00:00.005)       0:00:00.005 **** 
+2026-12-30 15:27:06,116 p=11243 u=control-node n=ansible | ok: [node3]
+2026-12-30 15:27:06,122 p=11243 u=control-node n=ansible | TASK [Mettre à jour la liste des paquets] ****************************************
+2026-12-30 15:27:06,122 p=11243 u=control-node n=ansible | Wednesday 30 December 2026  15:27:06 +0000 (0:00:01.001)       0:00:01.006 **** 
+2026-12-30 15:27:07,340 p=11243 u=control-node n=ansible | changed: [node3]
+2026-12-30 15:27:07,342 p=11243 u=control-node n=ansible | TASK [Install Docker and Docker Compose] *****************************************
+2026-12-30 15:27:07,343 p=11243 u=control-node n=ansible | Wednesday 30 December 2026  15:27:07 +0000 (0:00:01.220)       0:00:02.226 **** 
+2026-12-30 15:27:07,826 p=11243 u=control-node n=ansible | fatal: [node3]: FAILED! => {"changed": false, "msg": "No package matching 'docker-ce' is available"}
+2026-12-30 15:27:07,828 p=11243 u=control-node n=ansible | PLAY RECAP ***********************************************************************
+2026-12-30 15:27:07,828 p=11243 u=control-node n=ansible | node3                      : ok=2    changed=1    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-12-30 15:27:07,828 p=11243 u=control-node n=ansible | Wednesday 30 December 2026  15:27:07 +0000 (0:00:00.485)       0:00:02.711 **** 
+2026-12-30 15:27:07,828 p=11243 u=control-node n=ansible | =============================================================================== 
+2026-12-30 15:27:07,828 p=11243 u=control-node n=ansible | Mettre à jour la liste des paquets ---------------------------------------- 1.22s
+2026-12-30 15:27:07,828 p=11243 u=control-node n=ansible | Gathering Facts ----------------------------------------------------------- 1.00s
+2026-12-30 15:27:07,828 p=11243 u=control-node n=ansible | Install Docker and Docker Compose ----------------------------------------- 0.49s
+2026-12-30 15:31:00,452 p=11284 u=control-node n=ansible | PLAY [Installer Docker] **********************************************************
+2026-12-30 15:31:00,457 p=11284 u=control-node n=ansible | TASK [Gathering Facts] ***********************************************************
+2026-12-30 15:31:00,457 p=11284 u=control-node n=ansible | Wednesday 30 December 2026  15:31:00 +0000 (0:00:00.005)       0:00:00.005 **** 
+2026-12-30 15:31:01,486 p=11284 u=control-node n=ansible | ok: [node3]
+2026-12-30 15:31:01,492 p=11284 u=control-node n=ansible | TASK [Mettre à jour la liste des paquets] ****************************************
+2026-12-30 15:31:01,492 p=11284 u=control-node n=ansible | Wednesday 30 December 2026  15:31:01 +0000 (0:00:01.035)       0:00:01.041 **** 
+2026-12-30 15:31:02,629 p=11284 u=control-node n=ansible | changed: [node3]
+2026-12-30 15:31:02,631 p=11284 u=control-node n=ansible | TASK [Collecter les services] ****************************************************
+2026-12-30 15:31:02,631 p=11284 u=control-node n=ansible | Wednesday 30 December 2026  15:31:02 +0000 (0:00:01.139)       0:00:02.180 **** 
+2026-12-30 15:31:05,023 p=11284 u=control-node n=ansible | ok: [node3]
+2026-12-30 15:31:05,028 p=11284 u=control-node n=ansible | TASK [Demarrer nginx si arrete] **************************************************
+2026-12-30 15:31:05,028 p=11284 u=control-node n=ansible | Wednesday 30 December 2026  15:31:05 +0000 (0:00:02.396)       0:00:04.577 **** 
+2026-12-30 15:31:05,040 p=11284 u=control-node n=ansible | skipping: [node3]
+2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | PLAY RECAP ***********************************************************************
+2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | node3                      : ok=3    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | Wednesday 30 December 2026  15:31:05 +0000 (0:00:00.024)       0:00:04.601 **** 
+2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | =============================================================================== 
+2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | Collecter les services ---------------------------------------------------- 2.40s
+2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | Mettre à jour la liste des paquets ---------------------------------------- 1.14s
+2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | Gathering Facts ----------------------------------------------------------- 1.04s
+2026-12-30 15:31:05,052 p=11284 u=control-node n=ansible | Demarrer nginx si arrete -------------------------------------------------- 0.02s

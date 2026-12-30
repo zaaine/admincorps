@@ -1,3 +1,4 @@
+---
 - name: "Deploiement services"
   hosts: "webservers"
   become: true
@@ -19,8 +20,18 @@
         state: started
         enabled: true
 
+    - name: Nginx est dans la derniere version
+      ansible.builtin.service:
+        name: ""
+        state: latest
+        notify: Redemarrer nginx
+
     - name: Afficher les informations du serveur
       ansible.builtin.debug:
         msg: "Nginx est installé dans l'environnement  sur le port 80"
 
-   
+  handlers:
+    - name: Redemarrer nginx
+      ansible.builtin.service:
+        name: ""
+        state: restarted

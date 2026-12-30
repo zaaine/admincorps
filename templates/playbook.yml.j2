@@ -1,3 +1,4 @@
+---
 - name: "{{ nom_du_projet }}"
   hosts: "{{ groupe_cible }}"
   become: true
@@ -19,8 +20,18 @@
         state: started
         enabled: true
 
+    - name: Nginx est dans la derniere version
+      ansible.builtin.service:
+        name: "{{ service }}"
+        state: latest
+        notify: Redemarrer nginx
+
     - name: Afficher les informations du serveur
       ansible.builtin.debug:
         msg: "Nginx est installé dans l'environnement {{ environnement }} sur le port {{ port }}"
 
-   
+  handlers:
+    - name: Redemarrer nginx
+      ansible.builtin.service:
+        name: "{{ service }}"
+        state: restarted
