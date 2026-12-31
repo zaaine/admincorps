@@ -6,7 +6,16 @@
   tasks:
   - name: Créer le compte de service interactif
     user:
-      name: webadmin
+      name: admin
       shell: /bin/bash
       create_home: yes
+      home: /home/admin
       state: present
+      
+  - name: Sécuriser le dossier personnel en 700
+    file:
+      path: /home/admin
+      owner: admin
+      group: admin
+      mode: "0700"
+      state: directory
