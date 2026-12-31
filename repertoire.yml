@@ -4,19 +4,19 @@
   become: yes
 
   tasks:
-    - name: creer le reépertoire protégé
-      ansible.builtin.file:
-        path: /var/www/admincorp
-        state: directory
-        owner: root
-        group: root
-        mode: "0750"
-        
     - name: Créer le groupe applicatif
       ansible.builtin.group:
         name: app
         system: true
         
+    - name: creer le reépertoire protégé
+      ansible.builtin.file:
+        path: /var/www/admincorp
+        state: directory
+        owner: root
+        group: app
+        mode: "0750"
+               
     - name: Créer le compte applicatif
       ansible.builtin.user:
         name: svc_app
@@ -36,11 +36,3 @@
       become: false
       changed_when: false
 
-    - name: Deployer le jeton du serveur
-      ansible.builtin.copy:
-        content: "{{ vault_tokens[inventory_hostname]}}"
-        dest: "{{app_dir}}/token"
-        owner: "{{app_user}}"
-        group: "{{app_group}}"
-        mode: "0400"
-      no_log: true
