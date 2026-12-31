@@ -1,0 +1,14 @@
+---
+- name: Déployer le jeton de chaque serveur
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Déployer le jeton du serveur
+      ansible.builtin.copy:
+        content: "{{ vault_tokens[inventory_hostname] }}"
+        dest: "{{ app_dir }}/token"
+        owner: "{{ app_user }}"
+        group: "{{ app_group }}"
+        mode: "0400"
+      no_log: true
