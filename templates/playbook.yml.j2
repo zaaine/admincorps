@@ -21,10 +21,10 @@
         enabled: true
 
     - name: Nginx est dans la derniere version
-      ansible.builtin.service:
+      ansible.builtin.apt:
         name: "{{ service }}"
         state: latest
-        notify: Redemarrer nginx
+      notify: Redemarrer nginx
 
     - name: Afficher les informations du serveur
       ansible.builtin.debug:
