@@ -1,33 +1,39 @@
 ---
-- name: creer  le repertoire de protege
+- name: creer  le répertoire protégé et le compte applicatif
   hosts: webservers
   become: yes
 
   tasks:
-    - name: creer le repertoire protege
+    - name: creer le reépertoire protégé
       ansible.builtin.file:
         path: /var/www/admincorp
         state: directory
         owner: root
         group: root
         mode: "0750"
-
-    - name: creer le compte applicatif
+        
+    - name: Créer le groupe applicatif
+      ansible.builtin.group:
+        name: app
+        system: true
+        
+    - name: Créer le compte applicatif
       ansible.builtin.user:
         name: svc_app
         group: app
         system: true
         shell: /usr/sbin/nologin
         create_home: false
-        password_loks: true
+        password_lock: true
 
     - name: verifier l'identité privilégiée
-      ansible.builtin.commande: id -u
+      ansible.builtin.command: id -u
       become: true
       changed_when: false
 
     - name: verifier l'identité distante
-      ansible.builtin.commande: id -u
+      ansible.builtin.command: id -u
+      become: false
       changed_when: false
 
     - name: Deployer le jeton du serveur
@@ -37,5 +43,4 @@
         owner: "{{app_user}}"
         group: "{{app_group}}"
         mode: "0400"
-        no-log: true
-        diff: false
+      no_log: true
